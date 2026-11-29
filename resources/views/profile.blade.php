@@ -3,6 +3,7 @@
 @section('title', 'Profil')
 
 @section('profile')
+
 @php
     $nama = $profile->nama_lengkap ?: $user->username;
 
