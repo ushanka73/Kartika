@@ -16,12 +16,12 @@ class JadwalController extends Controller
         $hariIni       = Jadwal::hariIni();
         $jadwalPerHari = Jadwal::milikUser(auth()->user());
 
-        // pilihan dropdown untuk form admin
+
         $kelasList = Kelas::orderBy('tingkat')->orderBy('jurusan')->get();
         $mapelList = MataPelajaran::orderBy('nama_mapel')->get();
         $guruList  = Guru::orderBy('nama_lengkap')->get();
 
-        return view('jadwal', compact('hariList', 'hariIni', 'jadwalPerHari', 'kelasList', 'mapelList', 'guruList'));
+        return view('jadwal.index', compact('hariList', 'hariIni', 'jadwalPerHari', 'kelasList', 'mapelList', 'guruList'));
     }
 
     public function store(Request $request)
@@ -41,6 +41,7 @@ class JadwalController extends Controller
             'id_mapel.required'     => 'Pilih mata pelajaran dulu.',
             'id_guru.required'      => 'Pilih guru dulu.',
             'hari.required'         => 'Pilih hari dulu.',
+            'hari.in'               => 'Hari harus Senin sampai Sabtu.',        
             'jam_mulai.required'    => 'Jam mulai wajib diisi.',
             'jam_selesai.required'  => 'Jam selesai wajib diisi.',
             'jam_selesai.after'     => 'Jam selesai harus setelah jam mulai.',

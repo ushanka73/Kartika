@@ -38,7 +38,7 @@ class MateriController extends Controller
             $kelasGuru = $jadwalGuru->pluck('kelas')->unique('id_kelas');
         }
 
-        return view('materi', compact('semuaMateri', 'materiList', 'materiPerMapel', 'mapelGuru', 'kelasGuru'));
+        return view('materi.index', compact('semuaMateri', 'materiList', 'materiPerMapel', 'mapelGuru', 'kelasGuru'));
     }
 
     public function store(Request $request)

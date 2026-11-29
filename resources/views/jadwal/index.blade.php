@@ -10,7 +10,7 @@
         @include('components.kalender')
         <h2 class="font-bold text-[1.6rem] m-4">Jadwal Mata Pelajaran</h2>
          @if (auth()->user()->role === 'admin')
-            @include('partials.jadwal-admin')
+            @include('jadwal.admin')
         @endif
         @foreach ($hariList as $hari)
             <section class="col-span-2 lg:col-span-4">
@@ -75,7 +75,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="4" class="py-6 text-center text-gray-400">Tidak ada jadwal</td>
+                                    <td colspan="5" class="py-6 text-center text-gray-400">Tidak ada jadwal</td>
                                 </tr>
                             @endforelse
                         </tbody>

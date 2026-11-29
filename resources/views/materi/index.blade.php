@@ -8,12 +8,12 @@
     <div class="flex-1 p-3 md:p-6 min-h-screen">
         <div class="flex-1 p-3 md:p-6">
             @if (auth()->user()->role==='guru')
-                @include('partials.materi-guru')
+                @include('materi.form-guru')
             @endif
-                @include('partials.Materi-Pembelajaran')
+                @include('materi.pembelajaran')
         </div>
         <div class="flex-1 p-3 md:p-6">
-            @include('partials.Semua-Materi')
+            @include('materi.daftar')
        </div>
     </div>
     @include('components.footer')

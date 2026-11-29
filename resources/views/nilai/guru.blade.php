@@ -15,7 +15,7 @@
             + Tambah nilai
         </button>
     </div>
-    @include('partials.nilai-smester')
+    @include('nilai.semester')
 
     <div class="overflow-x-auto rounded-3xl bg-white p-6 shadow-md">
         <table class="w-full text-left text-sm">

@@ -45,7 +45,7 @@ class NilaiController extends Controller
         $peran    = 'guru';
         $semester = $request->input('semester', 'Ganjil');
 
-        return view('nilai', compact('peran', 'semester', 'nilaiList', 'kelasList', 'siswaList', 'mapelList'));
+        return view('nilai.index', compact('peran', 'semester', 'nilaiList', 'kelasList', 'siswaList', 'mapelList'));
     }
 
     public function store(Request $request)
@@ -184,6 +184,6 @@ class NilaiController extends Controller
 
         $peran = 'siswa';
 
-        return view('nilai', compact('peran', 'siswa', 'semester', 'nilaiList'));
+        return view('nilai.index', compact('peran', 'siswa', 'semester', 'nilaiList'));
     }
 }

@@ -13,7 +13,7 @@ class NilaiAkhirSeeder extends Seeder
         $siswas = DB::table('siswas')->get();
 
         foreach ($siswas as $siswa) {
-            // Nilai untuk setiap mapel yang dijadwalkan di kelas siswa tersebut.
+       
             $jadwals = DB::table('jadwals')->where('id_kelas', $siswa->id_kelas)->get();
 
             foreach ($jadwals as $jadwal) {
