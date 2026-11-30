@@ -5,7 +5,7 @@
 @section('pengumuman')
 
 <main>
-    <div class="flex flex-col md:grid-cols-2 p-3 gap-6 md:p-6 min-h-screen">
+    <div class="flex flex-col md:grid-cols-2 p-3 gap-6 md:p-6 min-h-screen bg-neutral-100/50">
         <div>
             <form action="{{ route('pengumuman.store') }}" method="POST" class="mx-auto p-6 bg-white rounded-xl shadow-sm border border-gray-200 space-y-3">
                 @csrf
