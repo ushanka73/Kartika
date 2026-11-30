@@ -15,9 +15,11 @@ use App\Http\Controllers\KelasController;
 use App\Http\Controllers\SiswaController;
 use App\Http\Controllers\GuruController;
 use App\Http\Controllers\MataPelajaranController;
+use App\Http\Controllers\KeluhanController;
 
 Route::get('/', function () {
-    return view('welcome');
+    // return view('welcome');
+    return redirect('/dashboard');
 });
 
 Route::middleware('guest')->group(function () {
@@ -31,7 +33,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'index'])->name('profile');
     Route::get('/jadwal',[JadwalController::class, 'index'])->name('jadwal');
     Route::get('/materi',[MateriController::class, 'index'])->name('materi');
-  
+
     Route::middleware('role:admin')->group(function () {
         //role khusus admin
         Route::resource('kelas', KelasController::class);
@@ -39,15 +41,17 @@ Route::middleware('auth')->group(function () {
         Route::resource('guru', GuruController::class);
         Route::resource('mata-pelajaran', MataPelajaranController::class);
     });
-  
+
     Route::middleware('role:guru')->group(function () {
             // Route khusus guru
         Route::resource('pengumuman', PengumumanController::class);
         Route::resource('nilai', NilaiController::class)->only(['index', 'store', 'update', 'destroy']);
+        Route::resource('keluhan', KeluhanController::class)->only(['index', 'update']);
     });
 
     Route::middleware('role:siswa')->group(function () {
             // Route khusus siswa
         Route::get('/nilai',[NilaiController::class,'siswa'])->name('nilai');
-    });  
+        Route::resource('keluhan', KeluhanController::class)->only(['index', 'store', 'destroy']);
+    });
 });

@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('id_siswa')->constrained('siswas', 'id_siswa')->onDelete('cascade');
             $table->string('judul');
             $table->text('isi');
-            $table->enum('kategori', ['Akademik', 'Fasilitas', 'Pelayanan', 'Lainnya']);
+            $table->enum('kategori', ['Akademik', 'Fasilitas', 'Pelayanan', 'Lainnya'])->default('Fasilitas');
             $table->enum('status', ['Menunggu', 'Diproses', 'Selesai', 'Ditolak'])->default('Menunggu');
             $table->timestamps();
         });

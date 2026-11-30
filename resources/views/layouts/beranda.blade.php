@@ -19,6 +19,7 @@
                 @yield('materi')
                 @yield('nilai')
                 @yield('pengumuman')
+                @yield('keluhan')
             </main>
         </div>
     </div>
