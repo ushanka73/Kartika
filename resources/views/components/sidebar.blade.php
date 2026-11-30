@@ -5,7 +5,7 @@
         ['label' => 'Materi',     'href' => route('materi'), 'active' => request()->routeIs('materi')],
         ['label' => 'Nilai',      'href' => route('nilai'), 'active' => request()->routeIs('nilai')],
         ['label' => 'Pengumuman', 'href' => route('pengumuman.index'), 'active' => request()->routeIs('pengumuman')],
-        ['label' => 'Keluhan',    'href' => route('keluhan.index'), 'active' => request()->routeIs('keluhan')],
+        ['label' => 'Keluhan',    'href' => route('keluhan'), 'active' => request()->routeIs('keluhan')],
     ];
 @endphp
 
