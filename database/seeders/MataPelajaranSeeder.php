@@ -12,7 +12,7 @@ class MataPelajaranSeeder extends Seeder
         $mapels = [
             ['MTK', 'Matematika', 'Aljabar, geometri, trigonometri, dan statistika.', 75],
             ['BIN', 'Bahasa Indonesia', 'Keterampilan membaca, menulis, berbicara, dan menyimak.', 75],
-            ['FIS', 'Fisika', 'Mekanika, termodinamika, gelombang, dan listrik.', 70],
+            ['FIS', 'Fisika', 'Mekanika, termodinamika, gelombang, dan listrik.', 75],
             ['BIG', 'Bahasa Inggris', 'Grammar, reading, writing, dan speaking.', 75],
         ];
 

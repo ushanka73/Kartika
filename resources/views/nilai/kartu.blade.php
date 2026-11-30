@@ -25,9 +25,6 @@
         <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-400">
             <span> {{ $guru }}</span>
             <span> KKM {{ $kkm }}</span>
-            @if ($nilai < $kkm)
-                <span class="text-red-500">Kurang {{ $kkm - $nilai }} poin</span>
-            @endif
         </div>
     </div>
 </div>

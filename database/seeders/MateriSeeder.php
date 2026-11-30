@@ -9,7 +9,6 @@ class MateriSeeder extends Seeder
 {
     public function run(): void
     {
-        // Materi dibuat dari jadwal yang ada, sehingga guru, mapel, dan kelas selalu cocok.
         $jadwals = DB::table('jadwals')
             ->join('mata_pelajarans', 'jadwals.id_mapel', '=', 'mata_pelajarans.id_mapel')
             ->select('jadwals.id_guru', 'jadwals.id_mapel', 'jadwals.id_kelas', 'mata_pelajarans.nama_mapel', 'mata_pelajarans.kode_mapel')
