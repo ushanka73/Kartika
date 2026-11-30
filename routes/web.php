@@ -15,7 +15,7 @@ use App\Http\Controllers\KelasController;
 use App\Http\Controllers\SiswaController;
 use App\Http\Controllers\GuruController;
 use App\Http\Controllers\MataPelajaranController;
-use GuzzleHttp\Middleware;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -41,9 +41,10 @@ Route::middleware('auth')->group(function () {
         Route::resource('mata-pelajaran', MataPelajaranController::class);
         Route::resource('jadwal',JadwalController::class)-> only(['store','update','destroy']);
     });
-    Route::get('/nilai',[NilaiController::class, 'index'])
-    -> middleware('role:guru,siswa')
-    ->name('nilai');
+
+    Route::middleware('role:guru,siswa')->group(function(){
+        Route::get('nilai',[NilaiController::class, 'index'])->name('nilai');
+    });
 
 
     Route::middleware('role:guru')->group(function () {
