@@ -51,7 +51,6 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('role:siswa')->group(function () {
             // Route khusus siswa
-        Route::resource('pengumuman', PengumumanController::class)->only(['index']);
         Route::get('/nilai',[NilaiController::class,'siswa'])->name('nilai');
         Route::resource('keluhan', KeluhanController::class)->only(['index', 'store', 'destroy']);
     });
