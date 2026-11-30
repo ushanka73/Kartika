@@ -73,6 +73,7 @@
                                 <th scope="col" class="px-6 py-3.5">Kategori</th>
                                 <th scope="col" class="px-6 py-3.5">Status</th>
                                 <th scope="col" class="px-6 py-3.5">Dibuat pada</th>
+                                <th scope="col" class="px-6 py-3.5">Aksi</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-200">
@@ -96,6 +97,15 @@
                                     <td class="px-6 py-4 whitespace-nowrap">
                                         {{($item->created_at)->format('H:i, d M Y')}}
                                     </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <button type="button"
+                                            onclick="openDeleteModal(this)"
+                                            data-url="{{ route('keluhan.destroy', $item->id_keluhan) }}"
+                                            data-judul="{{ $item->judul }}"
+                                            class="px-2.5 py-1.5 text-xs font-medium text-white bg-rose-600 rounded-md hover:bg-rose-700 transition cursor-pointer">
+                                            Hapus
+                                        </button>
+                                    </td>
                                 </tr>
                             @empty
                                 <tr>
@@ -109,7 +119,47 @@
                 </div>
             </div>
         </div>
+        <div id="deleteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+            <div class="w-full max-w-md rounded-xl bg-white p-6 shadow-2xl">
+                <h2 class="text-lg font-bold text-gray-900 mb-2">Hapus Keluhan?</h2>
+                <h2 id="delete_judul" class="font-semibold text-gray-900"></h2>
+                <p class="text-sm text-gray-600 mt-2">
+                    Keluhan akan dihapus permanen.
+                </p>
+
+                <form id="deleteForm" method="POST" class="mt-6 flex justify-end gap-2">
+                    @csrf
+                    @method('DELETE')
+
+                    <button type="button" onclick="closeDeleteModal()"
+                        class="rounded-md border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-100 cursor-pointer">
+                        Batal
+                    </button>
+                    <button type="submit"
+                        class="rounded-md bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700 cursor-pointer">
+                        Hapus
+                    </button>
+                </form>
+            </div>
+        </div>
     </div>
     @include('components.footer')
 </main>
+<script>
+    const deleteModal = document.getElementById('deleteModal');
+    const deleteForm = document.getElementById('deleteForm');
+
+    function openDeleteModal(button) {
+        deleteForm.action = button.dataset.url;
+        document.getElementById('delete_judul').textContent = `"${button.dataset.judul}"`;
+
+        deleteModal.classList.remove('hidden');
+        deleteModal.classList.add('flex');
+    }
+
+    function closeDeleteModal() {
+        deleteModal.classList.add('hidden');
+        deleteModal.classList.remove('flex');
+    }
+</script>
 @endsection

@@ -81,8 +81,12 @@ class KeluhanController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Keluhan $keluhan)
     {
-        //
+        $keluhan->delete();
+
+        return redirect()
+            ->route('keluhan.index')
+            ->with('success', 'Keluhan berhasil dihapus');
     }
 }

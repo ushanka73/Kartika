@@ -46,7 +46,7 @@ Route::middleware('auth')->group(function () {
             // Route khusus guru
         Route::resource('pengumuman', PengumumanController::class);
         Route::resource('nilai', NilaiController::class)->only(['index', 'store', 'update', 'destroy']);
-        Route::resource('keluhan', KeluhanController::class)->only(['index']);
+        Route::resource('keluhan', KeluhanController::class)->only(['index', 'update']);
     });
 
     Route::middleware('role:siswa')->group(function () {
