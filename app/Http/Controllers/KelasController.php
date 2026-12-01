@@ -16,12 +16,16 @@ class KelasController extends Controller
             ->when($request->search, function ($query, $search) {
                 $query->where(function ($q) use ($search) {
                     $q->where('tingkat', 'like', "%{$search}%")
-                      ->orWhere('jurusan', 'like', "%{$search}%")
-                      ->orWhere('tahun_ajaran', 'like', "%{$search}%");
+                        ->orWhere('nama_kelas', 'like', "%{$search}%")
+                        ->orWhere('jurusan', 'like', "%{$search}%")
+                        ->orWhere('tahun_ajaran', 'like', "%{$search}%")
+                        ->orWhereHas('guru', function ($guru) use ($search) {
+                            $guru->where('nama_lengkap', 'like', "%{$search}%");
+                        });
                 });
             })
             ->orderBy('tingkat')
-            ->orderBy('jurusan')
+            ->orderBy('nama_kelas')
             ->paginate(10)
             ->withQueryString();
 
@@ -61,6 +65,7 @@ class KelasController extends Controller
             'wali_kelas' => 'required|exists:gurus,id_guru',
             'tingkat' => 'required|in:X,XI,XII',
             'jurusan' => 'required|in:IPA,IPS,Bahasa',
+            'nama_kelas' => 'required|in:1,2,3,4',
             'tahun_ajaran' => [
                 'required',
                 'string',

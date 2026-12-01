@@ -87,6 +87,7 @@
                                     @if ($siswa->kelas)
                                         {{ $siswa->kelas->tingkat }}
                                         {{ $siswa->kelas->jurusan }}
+                                        {{ $siswa->kelas->nama_kelas}}
                                     @else
                                         -
                                     @endif
@@ -144,8 +145,6 @@
     <div/>
 </div>
 
-
-{{-- MODAL TAMBAH / EDIT --}}
 <div id="siswaModal"
      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
 
@@ -169,7 +168,6 @@
             @csrf
             <input type="hidden" id="formMethod" name="_method" value="POST">
 
-            {{-- Akun --}}
             <div>
                 <h3 class="font-semibold text-gray-800 mb-3">Informasi Akun</h3>
 
@@ -198,7 +196,6 @@
 
             <hr>
 
-            {{-- Identitas --}}
             <div>
                 <h3 class="font-semibold text-gray-800 mb-3">Identitas Siswa</h3>
 
@@ -267,7 +264,6 @@
 
             <hr>
 
-            {{-- Kelas --}}
             <div>
                 <h3 class="font-semibold text-gray-800 mb-3">Informasi Kelas</h3>
 
@@ -286,7 +282,6 @@
                 </select>
             </div>
 
-            {{-- Tombol --}}
             <div class="flex justify-end gap-3 pt-3">
                 <button type="button"
                         onclick="closeSiswaModal()"
@@ -304,8 +299,6 @@
     </div>
 </div>
 
-
-{{-- MODAL HAPUS --}}
 <div id="deleteModal"
      class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/50 p-4">
 
@@ -339,8 +332,6 @@
     </div>
 </div>
 
-
-{{-- JAVASCRIPT --}}
 <script>
     const siswaModal = document.getElementById('siswaModal');
     const siswaForm = document.getElementById('siswaForm');
@@ -428,7 +419,6 @@
         document.body.classList.remove('overflow-hidden');
     }
 
-    // Tutup modal ketika klik area luar
     siswaModal.addEventListener('click', function(event) {
         if (event.target === siswaModal) {
             closeSiswaModal();
@@ -441,7 +431,6 @@
         }
     });
 
-    // Tutup modal menggunakan tombol Escape
     document.addEventListener('keydown', function(event) {
         if (event.key === 'Escape') {
             closeSiswaModal();

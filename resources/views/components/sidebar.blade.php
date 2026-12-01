@@ -7,17 +7,17 @@
             ['label' => 'Data Guru', 'href' => route('guru.index'), 'active' => 'guru.*'],
             ['label' => 'Data Siswa', 'href' => route('siswa.index'), 'active' => 'siswa.*'],
             ['label' => 'Data Kelas', 'href' => route('kelas.index'), 'active' => 'kelas.*'],
-            ['label' => 'Mata Pelajaran',  'href' => route('mata-pelajaran.index'), 'active' => 'mata-pelajaran.*'],
-            ['label' => 'Keluhan',    'href' => '#', 'active' => false],
+            ['label' => 'Mata Pelajaran', 'href' => route('mata-pelajaran.index'), 'active' => 'mata-pelajaran.*'],
+            ['label' => 'Keluhan', 'href' => '#', 'active' => false],
         ],
 
         'guru' => [
             ['label' => 'Dashboard', 'href' => route('dashboard'), 'active' => 'dashboard'],
             ['label' => 'Jadwal', 'href' => route('jadwal'), 'active' => 'jadwal'],
             ['label' => 'Materi', 'href' => route('materi'), 'active' => 'materi'],
-            ['label' => 'Nilai', 'href' => route('nilai'), 'active' => 'nilai.*'],
+            ['label' => 'Nilai', 'href' => route('nilai'), 'active' => 'nilai'],
             ['label' => 'Pengumuman', 'href' => route('pengumuman.index'), 'active' => 'pengumuman.*'],
-            ['label' => 'Keluhan',    'href' => '#', 'active' => false],
+            ['label' => 'Keluhan', 'href' => route('keluhan'), 'active' => 'keluhan'],
         ],
 
         'siswa' => [
@@ -25,7 +25,7 @@
             ['label' => 'Jadwal', 'href' => route('jadwal'), 'active' => 'jadwal'],
             ['label' => 'Materi', 'href' => route('materi'), 'active' => 'materi'],
             ['label' => 'Nilai', 'href' => route('nilai'), 'active' => 'nilai'],
-            ['label' => 'Keluhan',    'href' => '#', 'active' => false],
+            ['label' => 'Keluhan', 'href' => route('keluhan'), 'active' => 'keluhan'],
         ],
     ];
 

@@ -15,7 +15,42 @@
             + Tambah nilai
         </button>
     </div>
-    @include('partials.nilai-smester')
+    @include('nilai.semester')
+        <form method="GET" action="{{ route('nilai') }}" class="mb-4 flex flex-wrap gap-2 px-1">
+        <input type="hidden" name="semester" value="{{ $semester }}">
+
+        <select name="kelas" class="rounded-full border border-rose-300 px-4 py-1.5 text-sm">
+            <option value="">Semua kelas</option>
+            @foreach ($kelasList as $k)
+                <option value="{{ $k->id_kelas }}" @selected(request('kelas') == $k->id_kelas)>
+                    {{ $k->tingkat }} {{ $k->jurusan }}
+                </option>
+            @endforeach
+        </select>
+
+        <select name="mapel" class="rounded-full border border-rose-300 px-4 py-1.5 text-sm">
+            <option value="">Semua mapel</option>
+            @foreach ($mapelList as $m)
+                <option value="{{ $m->id_mapel }}" @selected(request('mapel') == $m->id_mapel)>
+                    {{ $m->nama_mapel }}
+                </option>
+            @endforeach
+        </select>
+
+        <input type="text" name="cari" value="{{ request('cari') }}" placeholder="Cari nama siswa..."
+               class="rounded-full border border-rose-300 px-4 py-1.5 text-sm">
+
+        <button type="submit" class="rounded-full bg-rose-600 px-4 py-1.5 text-sm font-bold text-white hover:bg-rose-700">
+            Filter
+        </button>
+
+        @if (request('kelas') || request('mapel') || request('cari'))
+            <a href="{{ route('nilai', ['semester' => $semester]) }}"
+               class="rounded-full border border-rose-300 px-4 py-1.5 text-sm text-rose-700 hover:bg-rose-50">
+                Reset
+            </a>
+        @endif
+    </form>
 
     <div class="overflow-x-auto rounded-3xl bg-white p-6 shadow-md">
         <table class="w-full text-left text-sm">
@@ -42,12 +77,12 @@
                         <td class="py-3">
                             <div class="flex justify-center gap-2">
                                 <button type="button"
-                                        onclick="bukaEdit('{{ route('guru.nilai.update', $n) }}', '{{ $n->id_siswa }}', '{{ $n->id_mapel }}', '{{ $n->semester }}', '{{ $n->tahun_ajaran }}', '{{ $n->nilai_akhir }}')"
+                                        onclick="bukaEdit('{{ route('nilai.update', $n) }}', '{{ $n->id_siswa }}', '{{ $n->id_mapel }}', '{{ $n->semester }}', '{{ $n->tahun_ajaran }}', '{{ $n->nilai_akhir }}')"
                                         class="rounded-full bg-rose-500 border border-rose-300 px-3 py-1 text-xs font-bold text-white hover:bg-amber-50 hover:text-rose-500    ">
                                     Edit
                                 </button>
                                 <button type="button"
-                                        onclick="bukaHapus('{{ route('guru.nilai.destroy', $n) }}', '{{ $n->siswa->nama_lengkap }}')"
+                                        onclick="bukaHapus('{{ route('nilai.destroy', $n) }}', '{{ $n->siswa->nama_lengkap }}')"
                                         class="rounded-full border border-red-300 px-3 py-1 text-xs font-bold text-red-600 hover:bg-red-50">
                                     Hapus
                                 </button>
@@ -69,7 +104,7 @@
 
         <h3 id="judul-modal" class="mb-4 text-xl font-bold">Tambah Nilai</h3>
 
-        <form id="form-nilai" method="POST" action="{{ route('guru.nilai.store') }}">
+        <form id="form-nilai" method="POST" action="{{ route('nilai.store') }}">
             @csrf
 
             <input type="hidden" name="_method" id="input-method" value="POST">
@@ -162,7 +197,7 @@
 
     function bukaTambah() {
         document.getElementById('judul-modal').innerText  = 'Tambah Nilai';
-        document.getElementById('form-nilai').action      = '{{ route('guru.nilai.store') }}';
+        document.getElementById('form-nilai').action      = '{{ route('nilai.store') }}';
         document.getElementById('input-method').value     = 'POST';
         document.getElementById('input-mode').value       = 'tambah';
         document.getElementById('input-url-edit').value   = '';

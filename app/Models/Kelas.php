@@ -14,6 +14,7 @@ class Kelas extends Model
         'wali_kelas',
         'tingkat',
         'jurusan',
+        'nama_kelas',
         'tahun_ajaran',
     ];
 
