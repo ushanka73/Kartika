@@ -5,18 +5,15 @@
 @section('dashboard')
 <main class="flex-1">
     <div class="min-h-screen p-4 md:p-6">
-
-        @include('components.header')
-
         <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-                <h2 class="text-2xl font-bold text-gray-800">Data Guru</h2>
-                <p class="mt-1 text-sm text-gray-500">
+                <h2 class="text-2xl font-bold text-[1.6rem] ml-4 text-gray-800">Data Guru</h2>
+                <p class="text-sm text-[1.6rem] text-gray-500 ml-4">
                     Kelola Data Akun Guru.
                 </p>
             </div>
 
-            <button type="button" onclick="openCreateModal()" class="rounded-xl bg-rose-600 px-5 py-3 font-semibold text-white hover:bg-rose-700">+ Tambah Guru</button>
+            <button type="button" onclick="openCreateModal()" class="rounded-xl bg-rose-600 px-5 py-3 font-semibold text-white hover:bg-rose-700">+ Tambah Data Guru</button>
         </div>
 
         @if (session('success'))
@@ -37,7 +34,6 @@
         @endif
 
         <div class="mt-6 overflow-hidden rounded-2xl bg-white shadow-md">
-
             <div class="border-b p-4">
                 <form action="{{ route('guru.index') }}" method="GET" class="flex flex-col gap-3 sm:flex-row">
                     <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama, NIP, atau email guru..." class="w-full rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-rose-500">

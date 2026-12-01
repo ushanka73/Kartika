@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignId('wali_kelas')->constrained('gurus', 'id_guru');
             $table->enum('tingkat', ['X', 'XI', 'XII']);
             $table->enum('jurusan', ['IPA', 'IPS', 'Bahasa']);
+            $table->enum('nama_kelas', ['1','2','3','4']);
             $table->string('tahun_ajaran');
             $table->unique(['tingkat', 'jurusan', 'tahun_ajaran'], 'kelas_unique');
             $table->timestamps();
