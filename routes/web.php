@@ -19,7 +19,6 @@ use App\Http\Controllers\KeluhanController;
 
 
 Route::get('/', function () {
-    // return view('welcome');
     return redirect('/dashboard');
 });
 
@@ -36,7 +35,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/materi',[MateriController::class, 'index'])->name('materi');
 
     Route::middleware('role:admin')->group(function () {
-        //role khusus admin
         Route::resource('kelas', KelasController::class);
         Route::resource('siswa', SiswaController::class);
         Route::resource('guru', GuruController::class);
@@ -45,7 +43,6 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::middleware('role:guru')->group(function () {
-            // Route khusus guru
         Route::resource('pengumuman', PengumumanController::class);
         Route::resource('materi', MateriController::class)->only(['store', 'update', 'destroy']);
         Route::resource('nilai', NilaiController::class)->only(['store', 'update', 'destroy']);
@@ -53,7 +50,6 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::middleware('role:siswa')->group(function () {
-            // Route khusus siswa
         Route::resource('keluhan', KeluhanController::class)->only(['store', 'destroy']);
     });
 
