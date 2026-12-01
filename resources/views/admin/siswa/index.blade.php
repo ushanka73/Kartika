@@ -265,18 +265,18 @@
             <hr>
 
             <div>
-                <h3 class="font-semibold text-gray-800 mb-3">Informasi Kelas</h3>
+                <label for="id_kelas" class="block text-sm font-medium mb-2">
+                    Kelas
+                </label>
 
-                <label class="block text-sm font-medium mb-2">Kelas</label>
-                <select name="id_kelas" id="id_kelas" required
-                        class="w-full px-4 py-3 border rounded-xl">
-                    <option value="">Pilih kelas</option>
+                <select name="id_kelas" id="id_kelas" required class="w-full border rounded-lg px-3 py-2">
+                    <option value="">Pilih Kelas</option>
 
                     @foreach ($kelas as $item)
                         <option value="{{ $item->id_kelas }}">
                             {{ $item->tingkat }}
-                            {{ $item->jurusan }}
-                            ({{ $item->tahun_ajaran }})
+                            {{ $item->nama_kelas }}
+                            ({{ $item->jurusan }})
                         </option>
                     @endforeach
                 </select>

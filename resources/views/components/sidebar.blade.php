@@ -7,8 +7,7 @@
             ['label' => 'Data Guru', 'href' => route('guru.index'), 'active' => 'guru.*'],
             ['label' => 'Data Siswa', 'href' => route('siswa.index'), 'active' => 'siswa.*'],
             ['label' => 'Data Kelas', 'href' => route('kelas.index'), 'active' => 'kelas.*'],
-            ['label' => 'Mata Pelajaran', 'href' => route('mata-pelajaran.index'), 'active' => 'mata-pelajaran.*'],
-            ['label' => 'Keluhan', 'href' => '#', 'active' => false],
+            ['label' => 'Mata Pelajaran', 'href' => route('mata-pelajaran.index'), 'active' => 'mata-pelajaran.*']
         ],
 
         'guru' => [

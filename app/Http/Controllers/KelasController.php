@@ -37,18 +37,19 @@ class KelasController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'wali_kelas' => 'required|exists:gurus,id_guru',
-            'tingkat' => 'required|in:X,XI,XII',
-            'jurusan' => 'required|in:IPA,IPS,Bahasa',
+            'wali_kelas' => ['required', 'exists:gurus,id_guru'],
+            'tingkat' => ['required', Rule::in(['X', 'XI', 'XII'])],
+            'nama_kelas' => ['required', Rule::in(['1', '2', '3', '4'])],
+            'jurusan' => ['required', Rule::in(['IPA', 'IPS', 'Bahasa'])],
             'tahun_ajaran' => [
                 'required',
                 'string',
-                'max:255',
+                'max:20',
                 Rule::unique('kelas')->where(function ($query) use ($request) {
                     return $query
                         ->where('tingkat', $request->tingkat)
                         ->where('jurusan', $request->jurusan)
-                        ->where('tahun_ajaran', $request->tahun_ajaran);
+                        ->where('nama_kelas', $request->nama_kelas);
                 }),
             ],
         ]);
@@ -74,6 +75,7 @@ class KelasController extends Controller
                     return $query
                         ->where('tingkat', $request->tingkat)
                         ->where('jurusan', $request->jurusan)
+                        ->where('nama_kelas', $request->nama_kelas)
                         ->where('tahun_ajaran', $request->tahun_ajaran);
                 })->ignore($kela->id_kelas, 'id_kelas'),
             ],

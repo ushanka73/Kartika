@@ -26,7 +26,7 @@ class SiswaController extends Controller
             ->withQueryString();
 
         $kelas = Kelas::orderBy('tingkat')
-            ->orderBy('jurusan')
+            ->orderBy('nama_kelas')
             ->get();
 
         return view('admin.siswa.index', compact('siswas', 'kelas'));
@@ -35,19 +35,19 @@ class SiswaController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'username' => 'required|string|max:255|unique:users,username',
-            'password' => 'required|string|min:8',
+            'username' => ['required', 'string', 'max:255', 'unique:users,username'],
+            'password' => ['required', 'string', 'min:8'],
 
-            'nisn' => 'required|string|max:255|unique:siswas,nisn',
-            'nama_lengkap' => 'required|string|max:255',
-            'jenis_kelamin' => 'required|in:Laki-laki,Perempuan',
-            'tempat_lahir' => 'required|string|max:255',
-            'tanggal_lahir' => 'required|date',
-            'alamat' => 'required|string',
-            'no_telepon' => 'required|string|max:255',
-            'email' => 'required|email|max:255|unique:siswas,email',
-            'id_kelas' => 'required|exists:kelas,id_kelas',
-            'tahun_ajaran' => 'required|string|max:255',
+            'nisn' => ['required', 'string', 'digits:10', 'unique:siswas,nisn'],
+            'nama_lengkap' => ['required', 'string', 'max:255', 'regex:/^[\p{L}\s]+$/u'],
+            'jenis_kelamin' => ['required', Rule::in(['Laki-laki', 'Perempuan'])],
+            'tempat_lahir' => ['required', 'string', 'max:255'],
+            'tanggal_lahir' => ['required', 'date', 'before_or_equal:today'],
+            'alamat' => ['required', 'string', 'max:1000'],
+            'no_telepon' => ['required', 'string', 'max:20', 'regex:/^[0-9+\-\s]+$/'],
+            'email' => ['required', 'email', 'max:255', 'unique:siswas,email'],
+            'id_kelas' => ['required', 'exists:kelas,id_kelas'],
+            'tahun_ajaran' => ['required', 'string', 'max:20'],
         ]);
 
         DB::transaction(function () use ($validated) {
@@ -83,30 +83,37 @@ class SiswaController extends Controller
                 'required',
                 'string',
                 'max:255',
-                Rule::unique('users', 'username')->ignore($siswa->id_user, 'id_user'),
+                Rule::unique('users', 'username')
+                    ->ignore($siswa->id_user, 'id_user'),
             ],
-            'password' => 'nullable|string|min:8',
+
+            'password' => ['nullable', 'string', 'min:8'],
 
             'nisn' => [
                 'required',
                 'string',
-                'max:255',
-                Rule::unique('siswas', 'nisn')->ignore($siswa->id_siswa, 'id_siswa'),
+                'digits:10',
+                Rule::unique('siswas', 'nisn')
+                    ->ignore($siswa->id_siswa, 'id_siswa'),
             ],
-            'nama_lengkap' => 'required|string|max:255',
-            'jenis_kelamin' => 'required|in:Laki-laki,Perempuan',
-            'tempat_lahir' => 'required|string|max:255',
-            'tanggal_lahir' => 'required|date',
-            'alamat' => 'required|string',
-            'no_telepon' => 'required|string|max:255',
+
+            'nama_lengkap' => ['required', 'string', 'max:255', 'regex:/^[\p{L}\s]+$/u'],
+            'jenis_kelamin' => ['required', Rule::in(['Laki-laki', 'Perempuan'])],
+            'tempat_lahir' => ['required', 'string', 'max:255'],
+            'tanggal_lahir' => ['required', 'date', 'before_or_equal:today'],
+            'alamat' => ['required', 'string', 'max:1000'],
+            'no_telepon' => ['required', 'string', 'max:20', 'regex:/^[0-9+\-\s]+$/'],
+
             'email' => [
                 'required',
                 'email',
                 'max:255',
-                Rule::unique('siswas', 'email')->ignore($siswa->id_siswa, 'id_siswa'),
+                Rule::unique('siswas', 'email')
+                    ->ignore($siswa->id_siswa, 'id_siswa'),
             ],
-            'id_kelas' => 'required|exists:kelas,id_kelas',
-            'tahun_ajaran' => 'required|string|max:255',
+
+            'id_kelas' => ['required', 'exists:kelas,id_kelas'],
+            'tahun_ajaran' => ['required', 'string', 'max:20'],
         ]);
 
         DB::transaction(function () use ($validated, $siswa) {

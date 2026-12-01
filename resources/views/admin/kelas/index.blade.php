@@ -13,10 +13,8 @@
             </p>
         </div>
 
-        <button type="button"
-                onclick="openCreateModal()"
-                class="px-5 py-3 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-semibold">
-            + Tambah Kelas
+        <button type="button" onclick="openCreateModal()" class="px-5 py-3 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-semibold">
+            + Tambah Data Kelas
         </button>
     </div>
 
