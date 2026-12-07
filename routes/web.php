@@ -40,21 +40,28 @@ Route::middleware('auth')->group(function () {
         Route::resource('guru', GuruController::class);
         Route::resource('mata-pelajaran', MataPelajaranController::class);
         Route::resource('jadwal',JadwalController::class)-> only(['store','update','destroy']);
+        Route::resource('keluhan', KeluhanController::class)->only(['update']);
+        Route::resource('pengumuman', PengumumanController::class);
     });
 
     Route::middleware('role:guru')->group(function () {
-        Route::resource('pengumuman', PengumumanController::class);
         Route::resource('materi', MateriController::class)->only(['store', 'update', 'destroy']);
         Route::resource('nilai', NilaiController::class)->only(['store', 'update', 'destroy']);
-        Route::resource('keluhan', KeluhanController::class)->only(['update']);
     });
 
     Route::middleware('role:siswa')->group(function () {
         Route::resource('keluhan', KeluhanController::class)->only(['store', 'destroy']);
     });
 
-     Route::middleware('role:guru,siswa')->group(function(){
+    Route::middleware('role:guru,siswa')->group(function(){
         Route::get('nilai',[NilaiController::class, 'index'])->name('nilai');
+    });
+
+    Route::middleware('role:admin,guru')->group(function(){
+        Route::get('pengumuman',[PengumumanController::class, 'index'])->name('pengumuman.index');
+    });
+
+    Route::middleware('role:guru,siswa,admin')->group(function(){
         Route::get('keluhan',[KeluhanController::class, 'index'])->name('keluhan');
     });
 });
