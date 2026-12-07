@@ -4,63 +4,29 @@
 
 @section('keluhan')
 
+@php
+    $headerUser = auth()->user();
+
+    $headerProfile = match ($headerUser?->role) {
+        'guru' => $headerUser->guru,
+        default => null,
+    };
+
+    $headerName = $headerProfile?->nama_lengkap
+        ?? $headerUser?->username
+        ?? 'Pengguna';
+@endphp
+
 <main>
     <div class="flex flex-col p-3 gap-6 md:p-6 min-h-screen bg-neutral-100/50">
-        <div class="flex flex-col md:flex-row gap-6">
-            <div class="p-6 rounded-xl shadow-sm border border-gray-200 space-y-3 bg-white w-full">
-                <form action="{{ route('keluhan.store') }}" method="POST" class="space-y-3">
-                    <h1 class="text-xl font-semibold text-gray-800 border-gray-100">Laporkan Keluhan</h1>
-                    <hr>
-                    @csrf
-                    <div>
-                        <label for="judul" class="block text-sm font-medium text-gray-700 mb-1">
-                            Judul
-                        </label>
-                        <input type="text" id="judul" name="judul" value="{{ old('judul') }}" placeholder="Masukkan judul keluhan" required
-                            class="w-full px-3.5 py-2 text-sm text-gray-900 border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500">
-                        @error('judul')
-                            <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
-                        @enderror
-                    </div>
-                    <div>
-                        <label for="isi" class="block text-sm font-medium text-gray-700 mb-1">
-                            Isi Keluhan
-                        </label>
-                        <textarea id="isi" name="isi" rows="5" placeholder="Tuliskan isi keluhan..." required
-                            class="w-full px-3.5 py-2 text-sm text-gray-900 border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500">{{ old('isi') }}</textarea>
-                        @error('isi')
-                            <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
-                        @enderror
-                    </div>
-                    <div>
-                        <label for="kategori" class="block text-sm font-medium text-gray-700 mb-1">
-                            Kategori Keluhan
-                        </label>
-                        <select id="kategori" name="kategori" required class="w-full px-3.5 py-2 text-sm text-gray-900 bg-white border border-gray-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500">
-                            <option value="Fasilitas" {{ old('kategori', 'fasilitas') == 'fasilitas' ? 'selected' : '' }}>Fasilitas</option>
-                            <option value="Akademik" {{ old('kategori', 'fasilitas') == 'akademik' ? 'selected' : '' }}>Akademik</option>
-                            <option value="Pelayanan" {{ old('kategori', 'fasilitas') == 'pelayanan' ? 'selected' : '' }}>Pelayanan</option>
-                            <option value="Lainnya" {{ old('kategori', 'fasilitas') == 'lainnya' ? 'selected' : '' }}>Lainnya</option>
-                        </select>
-                        @error('kategori')
-                            <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
-                        @enderror
-                    </div>
-
-                    <div class="pt-2 flex items-center justify-end gap-3">
-                        <a href="{{ url()->previous() }}" class="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50">
-                            Kembali
-                        </a>
-                        <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-1 focus:ring-blue-500">
-                            Simpan
-                        </button>
-                    </div>
-                </form>
+        <header class="relative overflow-hidden p-6 md:p-10 shadow-md rounded-2xl bg-rose-600 min-h-60 flex flex-col justify-end text-white">
+            <div class="relative z-10 lg:max-w-[60%]">
+                <h1 class="text-[2rem] font-bold">
+                    Senang melihatmu, <span>{{ $headerName }}!</span>
+                </h1>
+                <p class="text-[1rem]">Dengarkan keluhan siswa untuk membuat mereka merasa nyaman!</p>
             </div>
-            <div class="flex flex-col p-6 md:p-10 shadow-md rounded-xl bg-rose-600 text-white w-full">
-                <h1 class="text-[1.5rem] font-bold mt-auto">Laporkan Keluhanmu disini!</h1>
-            </div>
-        </div>
+        </header>
         <div class="md:col-span-2">
             <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
                 <div class="overflow-x-auto">
@@ -72,6 +38,7 @@
                                 <th scope="col" class="px-6 py-3.5">Isi</th>
                                 <th scope="col" class="px-6 py-3.5">Kategori</th>
                                 <th scope="col" class="px-6 py-3.5">Status</th>
+                                <th scope="col" class="px-6 py-3.5">Oleh</th>
                                 <th scope="col" class="px-6 py-3.5">Dibuat pada</th>
                             </tr>
                         </thead>
@@ -94,12 +61,15 @@
                                         {{$item->status}}
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap">
+                                        {{$item->siswa->nama_lengkap}}
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
                                         {{($item->created_at)->format('H:i, d M Y')}}
                                     </td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="6" class="px-6 py-10 text-center text-gray-400">
+                                    <td colspan="8" class="px-6 py-10 text-center text-gray-400">
                                         Belum ada data keluhan.
                                     </td>
                                 </tr>
