@@ -57,10 +57,6 @@ Route::middleware('auth')->group(function () {
         Route::get('nilai',[NilaiController::class, 'index'])->name('nilai');
     });
 
-    Route::middleware('role:admin,guru')->group(function(){
-        Route::get('pengumuman',[PengumumanController::class, 'index'])->name('pengumuman.index');
-    });
-
     Route::middleware('role:guru,siswa,admin')->group(function(){
         Route::get('keluhan',[KeluhanController::class, 'index'])->name('keluhan');
     });
