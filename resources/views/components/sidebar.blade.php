@@ -17,7 +17,6 @@
             ['label' => 'Jadwal', 'href' => route('jadwal'), 'active' => 'jadwal'],
             ['label' => 'Materi', 'href' => route('materi'), 'active' => 'materi'],
             ['label' => 'Nilai', 'href' => route('nilai'), 'active' => 'nilai'],
-            ['label' => 'Pengumuman', 'href' => route('pengumuman.index'), 'active' => 'pengumuman.*'],
             ['label' => 'Keluhan', 'href' => route('keluhan'), 'active' => 'keluhan'],
         ],
 

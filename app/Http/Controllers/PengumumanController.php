@@ -15,17 +15,10 @@ class PengumumanController extends Controller
     {
         $user = Auth::user();
 
-        if ($user->role === 'guru') {
-            $pengumumen = Pengumuman::where('id_user', $user->id_user)
-                ->latest('tanggal_posting')
-                ->get();
-        } else {
-            $pengumumen = Pengumuman::with('user')
-                ->latest('tanggal_posting')
-                ->get();
-        }
-
-        return view('pengumuman', compact('pengumumen'));
+        $pengumumen = Pengumuman::with('user')
+            ->latest('tanggal_posting')
+            ->get();
+            return view('pengumuman', compact('pengumumen'));
     }
 
     /**
