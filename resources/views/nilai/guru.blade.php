@@ -28,14 +28,6 @@
             @endforeach
         </select>
 
-        <select name="mapel" class="rounded-full border border-rose-300 px-4 py-1.5 text-sm">
-            <option value="">Semua mapel</option>
-            @foreach ($mapelList as $m)
-                <option value="{{ $m->id_mapel }}" @selected(request('mapel') == $m->id_mapel)>
-                    {{ $m->nama_mapel }}
-                </option>
-            @endforeach
-        </select>
 
         <input type="text" name="cari" value="{{ request('cari') }}" placeholder="Cari nama siswa..."
                class="rounded-full border border-rose-300 px-4 py-1.5 text-sm">
