@@ -50,29 +50,17 @@
 </aside>
 
 <div id="mobile-drawer" class="invisible fixed inset-0 z-40 lg:hidden" aria-hidden="true">
-    <div data-drawer-close data-drawer-overlay
-        class="absolute inset-0 bg-black/50 opacity-0 transition-opacity duration-300">
+    <div data-drawer-close data-drawer-overlay class="absolute inset-0 bg-black/50 opacity-0 transition-opacity duration-300">
     </div>
-
-    <aside data-drawer-panel
-        class="absolute inset-y-0 left-0 flex w-72 max-w-[80%] -translate-x-full flex-col bg-rose-600 p-4 text-white shadow-xl transition-transform duration-300 ease-out"
-        role="dialog" aria-modal="true" aria-label="Menu navigasi">
-
+    <aside data-drawer-panel class="absolute inset-y-0 left-0 flex w-72 max-w-[80%] -translate-x-full flex-col bg-rose-600 p-4 text-white shadow-xl transition-transform duration-300 ease-out" role="dialog" aria-modal="true" aria-label="Menu navigasi">
         <div class="flex items-center justify-between px-4 py-5">
             @include('partials.logo-kartika', ['class' => 'h-8 w-auto'])
-
-            <button data-drawer-close type="button"
-                class="rounded-xl p-2 hover:bg-rose-700"
-                aria-label="Tutup menu">
-
-                <svg class="h-6 w-6" fill="none" stroke="currentColor"
-                    stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round"
-                        d="M6 6l12 12M18 6L6 18"/>
+            <button data-drawer-close type="button" class="rounded-xl p-2 hover:bg-rose-700" aria-label="Tutup menu">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>
                 </svg>
             </button>
         </div>
-
         @include('components.sidebar-menu', ['menu' => $menu])
     </aside>
 </div>
