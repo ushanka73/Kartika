@@ -19,10 +19,13 @@ class KeluhanController extends Controller
         if ($user->role === 'siswa') {
             $keluhans = $user->siswa?->keluhans()->latest()->get() ?? collect();
             return view('keluhan.siswa', compact('keluhans'));
+        }else if ($user->role === 'guru') {
+            $keluhans = Keluhan::with('siswa')->latest()->get();
+            return view('keluhan.guru', compact('keluhans'));
+        } else {
+            $keluhans = Keluhan::with('siswa')->latest()->get();
+            return view('keluhan.admin', compact('keluhans'));
         }
-
-        $keluhans = Keluhan::with('siswa')->latest()->get();
-        return view('keluhan.guru', compact('keluhans'));
     }
 
     /**
@@ -50,7 +53,7 @@ class KeluhanController extends Controller
         Keluhan::create($validated);
 
         return redirect()
-            ->route('keluhan.index')
+            ->route('keluhan')
             ->with('success', 'Keluhan sudah dilaporkan');
     }
 
@@ -73,9 +76,17 @@ class KeluhanController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Keluhan $keluhan)
     {
-        //
+        $validated = $request->validate([
+            'status' => 'required|in:Menunggu,Diproses,Selesai,Ditolak',
+        ]);
+
+        $keluhan->update($validated);
+
+        return redirect()
+            ->route('keluhan')
+            ->with('success', 'Keluhan berhasil diperbarui');
     }
 
     /**
@@ -86,7 +97,7 @@ class KeluhanController extends Controller
         $keluhan->delete();
 
         return redirect()
-            ->route('keluhan.index')
+            ->route('keluhan')
             ->with('success', 'Keluhan berhasil dihapus');
     }
 }

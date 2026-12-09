@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Kelas extends Model
 {
@@ -13,6 +14,7 @@ class Kelas extends Model
         'wali_kelas',
         'tingkat',
         'jurusan',
+        'nama_kelas',
         'tahun_ajaran',
     ];
 
