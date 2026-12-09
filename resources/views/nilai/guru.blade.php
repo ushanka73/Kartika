@@ -36,7 +36,7 @@
             Filter
         </button>
 
-        @if (request('kelas') || request('mapel') || request('cari'))
+        @if (request('kelas') || request('cari'))
             <a href="{{ route('nilai', ['semester' => $semester]) }}"
                class="rounded-full border border-rose-300 px-4 py-1.5 text-sm text-rose-700 hover:bg-rose-50">
                 Reset

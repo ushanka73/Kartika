@@ -31,6 +31,7 @@
                 'guru'  => $n->guru->nama_lengkap ?? '-',
                 'kkm'   => $n->mataPelajaran->kkm,
                 'nilai' => $n->nilai_akhir,
+                'tuntas' => $n->keterangan === 'Tuntas',
             ])
         @empty
             <div class="rounded-2xl bg-white p-6 text-center text-sm text-gray-500 shadow-md">
