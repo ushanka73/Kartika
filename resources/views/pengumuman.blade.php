@@ -5,7 +5,7 @@
 @section('pengumuman')
 
 <main>
-    <div class="flex flex-col md:grid-cols-2 p-3 gap-6 md:p-6 min-h-screen">
+    <div class="flex flex-col md:grid-cols-2 p-3 gap-6 md:p-6 min-h-screen bg-neutral-100/50">
         <div>
             <form action="{{ route('pengumuman.store') }}" method="POST" class="mx-auto p-6 bg-white rounded-xl shadow-sm border border-gray-200 space-y-3">
                 @csrf
@@ -73,7 +73,6 @@
                                 <th scope="col" class="px-6 py-3.5 w-12">No</th>
                                 <th scope="col" class="px-6 py-3.5">Judul</th>
                                 <th scope="col" class="px-6 py-3.5">Isi</th>
-                                <th scope="col" class="px-6 py-3.5">Pembuat</th>
                                 <th scope="col" class="px-6 py-3.5">Tanggal Posting</th>
                                 <th scope="col" class="px-6 py-3.5">Kadaluarsa</th>
                                 <th scope="col" class="px-6 py-3.5 text-right">Aksi</th>
@@ -90,9 +89,6 @@
                                     </td>
                                     <td class="px-6 py-4 max-w-xs">
                                         <p class="text-gray-500 truncate mt-0.5">{{ Str::limit($item->isi, 60) }}</p>
-                                    </td>
-                                    <td class="px-6 py-4 whitespace-nowrap">
-                                        {{ $item->user->name ?? 'User #' . $item->id_user }}
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap text-gray-700">
                                         {{ \Carbon\Carbon::parse($item->tanggal_posting)->format('H:i, d M Y') }}

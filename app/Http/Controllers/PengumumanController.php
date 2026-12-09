@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Pengumuman;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class PengumumanController extends Controller
 {
@@ -12,9 +13,17 @@ class PengumumanController extends Controller
      */
     public function index()
     {
-        $pengumumen = Pengumuman::with('user')
-            ->latest('tanggal_posting')
-            ->get();
+        $user = Auth::user();
+
+        if ($user->role === 'guru') {
+            $pengumumen = Pengumuman::where('id_user', $user->id_user)
+                ->latest('tanggal_posting')
+                ->get();
+        } else {
+            $pengumumen = Pengumuman::with('user')
+                ->latest('tanggal_posting')
+                ->get();
+        }
 
         return view('pengumuman', compact('pengumumen'));
     }
