@@ -15,10 +15,10 @@ class DatabaseSeeder extends Seeder
         $this->call([
             UserSeeder::class,
             AdminSeeder::class,
+            MataPelajaranSeeder::class,
             GuruSeeder::class,
             KelasSeeder::class,
             SiswaSeeder::class,
-            MataPelajaranSeeder::class,
             JadwalSeeder::class,
             MateriSeeder::class,
             NilaiAkhirSeeder::class,

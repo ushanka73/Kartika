@@ -57,6 +57,7 @@
                             <th class="px-5 py-4">Nama Guru</th>
                             <th class="px-5 py-4">Email</th>
                             <th class="px-5 py-4">Username</th>
+                            <th class="px-5 py-4">Mata Pelajaran</th>
                             <th class="px-5 py-4">Aksi</th>
                         </tr>
                     </thead>
@@ -85,6 +86,10 @@
                                 </td>
 
                                 <td class="px-5 py-4">
+                                    {{ $guru->mataPelajaran?->nama_mapel ?? '-' }}
+                                </td>
+
+                                <td class="px-5 py-4">
                                     <div class="flex gap-2">
                                         <button type="button"
                                             onclick="openEditModal(this)"
@@ -99,6 +104,7 @@
                                             data-no_telepon="{{ $guru->no_telepon }}"
                                             data-email="{{ $guru->email }}"
                                             data-pendidikan_terakhir="{{ $guru->pendidikan_terakhir }}"
+                                            data-id_mapel="{{ $guru->id_mapel }}"
                                             class="rounded-lg bg-blue-100 px-3 py-2 font-medium text-blue-700 hover:bg-blue-200">
                                             Edit
                                         </button>
@@ -233,6 +239,17 @@
                                 class="w-full rounded-xl border px-4 py-3">
                         </div>
 
+                        <div>
+                            <label class="mb-1 block text-sm font-medium">Mata Pelajaran</label>
+                            <select name="id_mapel" id="id_mapel" required
+                                class="w-full rounded-xl border px-4 py-3">
+                                <option value="">Pilih mata pelajaran</option>
+                                @foreach ($mapels as $mapel)
+                                    <option value="{{ $mapel->id_mapel }}">{{ $mapel->nama_mapel }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+
                         <div class="sm:col-span-2">
                             <label class="mb-1 block text-sm font-medium">Alamat</label>
                             <textarea name="alamat" id="alamat" rows="3" required
@@ -303,7 +320,8 @@
         'alamat',
         'no_telepon',
         'email',
-        'pendidikan_terakhir'
+        'pendidikan_terakhir',
+        'id_mapel'
     ];
 
     function openCreateModal() {

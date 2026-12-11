@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use App\Models\MataPelajaran;
 
 class GuruController extends Controller
 {
@@ -24,7 +25,9 @@ class GuruController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        return view('admin.guru.index', compact('gurus'));
+        $mapels = MataPelajaran::orderBy('nama_mapel')->get();
+
+        return view('admin.guru.index', compact('gurus', 'mapels'));
     }
 
     public function store(Request $request)
@@ -41,6 +44,7 @@ class GuruController extends Controller
             'no_telepon' => ['required', 'string', 'max:20', 'regex:/^[0-9+\-\s]+$/'],
             'email' => ['required', 'email', 'max:255', 'unique:gurus,email'],
             'pendidikan_terakhir' => ['required', 'string', 'max:100'],
+            'id_mapel' => ['required', 'exists:mata_pelajarans,id_mapel'],
         ]);
 
         DB::transaction(function () use ($validated) {
@@ -61,6 +65,7 @@ class GuruController extends Controller
                 'no_telepon' => $validated['no_telepon'],
                 'email' => $validated['email'],
                 'pendidikan_terakhir' => $validated['pendidikan_terakhir'],
+                'id_mapel' => $validated['id_mapel'],
             ]);
         });
 
@@ -100,6 +105,7 @@ class GuruController extends Controller
                     ->ignore($guru->id_guru, 'id_guru'),
             ],
             'pendidikan_terakhir' => ['required', 'string', 'max:100'],
+            'id_mapel' => ['required', 'exists:mata_pelajarans,id_mapel'],
         ]);
 
         DB::transaction(function () use ($validated, $guru) {
@@ -123,6 +129,7 @@ class GuruController extends Controller
                 'no_telepon' => $validated['no_telepon'],
                 'email' => $validated['email'],
                 'pendidikan_terakhir' => $validated['pendidikan_terakhir'],
+                'id_mapel' => $validated['id_mapel'],
             ]);
         });
 
