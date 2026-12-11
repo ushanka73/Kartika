@@ -93,6 +93,10 @@
 
                             <td class="px-5 py-4">
                                 <div class="flex justify-center gap-2">
+                                    <a href="{{ route('kelas.show', $item->id_kelas) }}"
+                                    class="px-3 py-2 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded-lg font-medium">
+                                        Jadwal ({{ $item->jadwals_count ?? 0 }})
+                                    </a>
 
                                     <button type="button"
                                             onclick="openEditModal(this)"

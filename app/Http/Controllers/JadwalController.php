@@ -41,13 +41,20 @@ class JadwalController extends Controller
             'id_mapel.required'     => 'Pilih mata pelajaran dulu.',
             'id_guru.required'      => 'Pilih guru dulu.',
             'hari.required'         => 'Pilih hari dulu.',
-            'hari.in'               => 'Hari harus Senin sampai Sabtu.',        
+            'hari.in'               => 'Hari harus Senin sampai Sabtu.',
             'jam_mulai.required'    => 'Jam mulai wajib diisi.',
             'jam_selesai.required'  => 'Jam selesai wajib diisi.',
             'jam_selesai.after'     => 'Jam selesai harus setelah jam mulai.',
             'ruang.required'        => 'Ruang wajib diisi.',
             'tahun_ajaran.required' => 'Tahun ajaran wajib diisi.',
         ]);
+
+        $guru = Guru::findOrFail($request->id_guru);
+        if ((int) $guru->id_mapel !== (int) $request->id_mapel) {
+            return back()
+                ->withErrors(['id_guru' => 'Guru yang dipilih tidak mengampu mata pelajaran tersebut.'])
+                ->withInput();
+        }
 
         Jadwal::create([
             'id_kelas'     => $request->id_kelas,
@@ -89,6 +96,13 @@ class JadwalController extends Controller
             'ruang.required'        => 'Ruang wajib diisi.',
             'tahun_ajaran.required' => 'Tahun ajaran wajib diisi.',
         ]);
+
+        $guru = Guru::findOrFail($request->id_guru);
+        if ((int) $guru->id_mapel !== (int) $request->id_mapel) {
+            return back()
+                ->withErrors(['id_guru' => 'Guru yang dipilih tidak mengampu mata pelajaran tersebut.'])
+                ->withInput();
+        }
 
         $jadwal->update([
             'id_kelas'     => $request->id_kelas,

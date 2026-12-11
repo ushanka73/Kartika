@@ -31,7 +31,6 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/profile', [ProfileController::class, 'index'])->name('profile');
-    Route::get('/jadwal',[JadwalController::class, 'index'])->name('jadwal');
     Route::get('/materi',[MateriController::class, 'index'])->name('materi');
 
     Route::middleware('role:admin')->group(function () {
@@ -54,6 +53,7 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::middleware('role:guru,siswa')->group(function(){
+        Route::get('/jadwal',[JadwalController::class, 'index'])->name('jadwal');
         Route::get('nilai',[NilaiController::class, 'index'])->name('nilai');
     });
 
