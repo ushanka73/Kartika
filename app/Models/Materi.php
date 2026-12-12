@@ -6,8 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Materi extends Model
 {
-    const LINK_DRIVE = 'https://drive.google.com/drive/folders/15QnGZVSf9Qci60Nw0w-AlbHDM0K5Z5-V';
-    
+    const LINK_DRIVE = 'https://drive.google.com/file/d/1H6DmOl0Tjfo_EseaO341EgsE3WWVT2Nu/view?usp=sharing';
+
     protected $primaryKey = 'id_materi';
 
     protected $fillable = [

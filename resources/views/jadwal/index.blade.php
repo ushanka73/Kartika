@@ -21,15 +21,16 @@
                             <tr class="border-b text-gray-500">
                                 <th class="py-3 pr-4 font-bold">Jam</th>
                                 <th class="py-3 pr-4 font-bold">Mata pelajaran</th>
-                                @if (auth()->user()->role === 'siswa')
-                                    <th class="py-3 pr-4 font-bold">Guru</th>
-                                @else
+                                @if (auth()->user()->role === 'guru' || auth()->user()->role === 'admin')
                                     <th class="py-3 pr-4 font-bold">Kelas</th>
                                 @endif
+                                @if (auth()->user()->role === 'siswa' || auth()->user()->role === 'admin')
+                                    <th class="py-3 pr-4 font-bold">Guru</th>
+                                @endif
                                 <th class="py-3 font-bold">Ruang</th>
-                                    @if (auth()->user()->role === 'admin')
-                                        <th class="py-3 text-center font-bold">Aksi</th>
-                                    @endif
+                                @if (auth()->user()->role === 'admin')
+                                    <th class="py-3 text-center font-bold">Aksi</th>
+                                @endif
                             </tr>
                         </thead>
                         <tbody>
@@ -39,13 +40,14 @@
                                 {{ substr($j->jam_mulai, 0, 5) }} – {{ substr($j->jam_selesai, 0, 5) }}
                                 </td>
                                 <td class="py-3 pr-4">{{ $j->mataPelajaran->nama_mapel }}</td>
-                                @if (auth()->user()->role === 'siswa')
-                                <td class="py-3 pr-4">{{ $j->guru->nama_lengkap }}</td>
-                                @else
-                                <td class="py-3 pr-4">{{ $j->kelas->tingkat }} {{ $j->kelas->jurusan }}</td>
+                                @if (auth()->user()->role === 'guru' || auth()->user()->role === 'admin')
+                                    <td class="py-3 pr-4">{{ $j->kelas->tingkat }} {{ $j->kelas->jurusan }}</td>
+                                @endif
+                                @if (auth()->user()->role === 'siswa' || auth()->user()->role === 'admin')
+                                    <td class="py-3 pr-4">{{ $j->guru->nama_lengkap }}</td>
                                 @endif
                                 <td class="py-3">{{ $j->ruang }}</td>
-                                @if (auth()->user()->role === 'admin')
+                                @if (auth()->user()->role === 'admin')                        
                                 <td class="py-3">
                                     <div class="flex justify-center gap-2">
                                                 <button type="button"
@@ -69,13 +71,12 @@
                                                     Hapus
                                                 </button>
                                             </div>
-                                        </td>
+                                        </td>                                 
                                     @endif
-
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="5" class="py-6 text-center text-gray-400">Tidak ada jadwal</td>
+                                    <td colspan="6" class="py-6 text-center text-gray-400">Tidak ada jadwal</td>
                                 </tr>
                             @endforelse
                         </tbody>

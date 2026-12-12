@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\NilaiAkhir;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\Models\Jadwal;
 
 class NilaiController extends Controller
 {
@@ -22,9 +23,6 @@ class NilaiController extends Controller
 
         if ($request->kelas) {
             $query->where('id_kelas', $request->kelas);
-        }
-        if ($request->mapel) {
-            $query->where('id_mapel', $request->mapel);
         }
 
         if ($request->cari) {
@@ -54,6 +52,7 @@ class NilaiController extends Controller
     public function store(Request $request)
     {
         $idGuru = auth()->user()->guru->id_guru;
+
 
         $request->validate([
             'id_siswa'     => 'required|exists:siswas,id_siswa',
@@ -86,6 +85,13 @@ class NilaiController extends Controller
         $idKelas = DB::table('siswas')->where('id_siswa', $request->id_siswa)->value('id_kelas');
         $kkm     = DB::table('mata_pelajarans')->where('id_mapel', $request->id_mapel)->value('kkm');
 
+
+        if (! $this->mengajar($idGuru, $request->id_mapel, $idKelas)) {
+            return back()
+                ->withErrors(['id_mapel' => 'Anda tidak mengajar mapel ini di kelas siswa tersebut.'])
+                ->withInput();
+        }
+
         if ($request->nilai_akhir >= $kkm) {
             $keterangan = 'Tuntas';
         } else {
@@ -109,6 +115,8 @@ class NilaiController extends Controller
 
     public function update(Request $request, NilaiAkhir $nilai)
     {
+        $idGuru = auth()->user()->guru->id_guru;
+
         if ($nilai->id_guru != auth()->user()->guru->id_guru) {
             abort(403, 'Ini bukan nilai yang Anda input.');
         }
@@ -143,6 +151,14 @@ class NilaiController extends Controller
 
         $idKelas = DB::table('siswas')->where('id_siswa', $request->id_siswa)->value('id_kelas');
         $kkm     = DB::table('mata_pelajarans')->where('id_mapel', $request->id_mapel)->value('kkm');
+
+        $ganti = $request->id_siswa != $nilai->id_siswa || $request->id_mapel != $nilai->id_mapel;
+
+        if ($ganti && ! $this->mengajar($idGuru, $request->id_mapel, $idKelas)) {
+            return back()
+                ->withErrors(['id_mapel' => 'Anda tidak mengajar mapel ini di kelas siswa tersebut.'])
+                ->withInput();
+        }
 
 
         if ($request->nilai_akhir >= $kkm) {
@@ -188,7 +204,7 @@ class NilaiController extends Controller
         $ringkasan = [
             'rata_rata'    => $nilaiList->avg('nilai_akhir') ?? 0,
             'jumlah_mapel' => $nilaiList->count(),
-            'tuntas'       => $nilaiList->filter(fn ($n) => $n->nilai_akhir >= $n->mataPelajaran->kkm)->count(),
+            'tuntas'       => $nilaiList->where('keterangan', 'Tuntas')->count(),
         ];
 
         $ringkasan['belum_tuntas'] = $ringkasan['jumlah_mapel'] - $ringkasan['tuntas'];
@@ -196,5 +212,13 @@ class NilaiController extends Controller
         $peran = 'siswa';
 
         return view('nilai.index', compact('peran', 'siswa', 'semester', 'nilaiList', 'ringkasan'));
+    }
+
+    private function mengajar($idGuru, $idMapel, $idKelas)
+    {
+        return Jadwal::where('id_guru', $idGuru)
+            ->where('id_mapel', $idMapel)
+            ->where('id_kelas', $idKelas)
+            ->exists();
     }
 }
