@@ -9,6 +9,8 @@ class GuruSeeder extends Seeder
 {
     public function run(): void
     {
+        $mapel = DB::table('mata_pelajarans')->pluck('id_mapel', 'kode_mapel');
+
         $gurus = [
             [
                 'username' => 'guru1',
@@ -21,6 +23,7 @@ class GuruSeeder extends Seeder
                 'no_telepon' => '081211110001',
                 'email' => 'budi.santoso@sekolah.sch.id',
                 'pendidikan_terakhir' => 'S1 Pendidikan Matematika',
+                'kode_mapel' => 'MTK',
             ],
             [
                 'username' => 'guru2',
@@ -33,6 +36,7 @@ class GuruSeeder extends Seeder
                 'no_telepon' => '081211110002',
                 'email' => 'siti.aminah@sekolah.sch.id',
                 'pendidikan_terakhir' => 'S1 Pendidikan Bahasa Indonesia',
+                'kode_mapel' => 'BIN',
             ],
             [
                 'username' => 'guru3',
@@ -45,18 +49,21 @@ class GuruSeeder extends Seeder
                 'no_telepon' => '081211110003',
                 'email' => 'agus.wijaya@sekolah.sch.id',
                 'pendidikan_terakhir' => 'S2 Pendidikan Fisika',
+                'kode_mapel' => 'FIS',
             ],
         ];
 
         foreach ($gurus as $guru) {
-            $username = $guru['username'];
-            unset($guru['username']);
+            $username  = $guru['username'];
+            $kodeMapel = $guru['kode_mapel'];
+            unset($guru['username'], $guru['kode_mapel']);
 
             DB::table('gurus')->insert($guru + [
-                'id_user' => DB::table('users')->where('username', $username)->value('id_user'),
+                'id_user'    => DB::table('users')->where('username', $username)->value('id_user'),
+                'id_mapel'   => $mapel[$kodeMapel] ?? null,
                 'created_at' => now(),
                 'updated_at' => now(),
-            ]);
+          ]);
         }
     }
 }
