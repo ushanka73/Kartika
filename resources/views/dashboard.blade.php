@@ -31,7 +31,10 @@
         @endif
 
         <div class="mt-2 gap-4">
-            @include('components.kalender')
+            <div class="grid grid-cols-1 md:gap-4 md:grid-cols-4">
+               @include('components.kalender')
+               @include('components.pengumuman')
+            </div>
 
             @if (auth()->user()->role !== 'admin')
                 @include('components.jadwal')

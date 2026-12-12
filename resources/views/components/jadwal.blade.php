@@ -1,6 +1,9 @@
 <section class="col-span-2 lg:col-span-4">
-    <h2 class="font-bold text-[1.6rem] m-4">Jadwal hari ini</h2>
-    <div class="overflow-x-auto rounded-3xl bg-white p-6 shadow-md ">
+    <div class="flex items-center justify-between">
+        <h2 class="font-bold text-[1.6rem] m-4">Jadwal kamu hari ini</h2>
+        <h2 class="text-right text-sm text-neutral-500">{{ $hariIni }}</h2>
+    </div>
+    <div class="overflow-x-auto rounded-2xl bg-white p-6 shadow-md border border-gray-200">
         <table class="w-full text-left text-sm">
             <thead>
                 <tr class="border-b text-gray-500">

@@ -4,12 +4,12 @@
     $kalenderSelected = $selected ?? null;
 @endphp
 
-<section id="{{ $kalenderId }}" class="col-span-2 flex flex-col">
+<section id="{{ $kalenderId }}" class="flex flex-col col-span-1 md:col-span-2 lg:col-span-1">
     <div class="flex items-center justify-between">
         <h2 class="font-bold text-[1.6rem] m-4">Kalender</h2>
         <h2 data-kalender-label class="text-right text-sm text-neutral-500"></h2>
     </div>
-    <div class="flex-1 rounded-3xl bg-white p-6 shadow-md">
+    <div class="flex-1 rounded-2xl bg-white p-6 shadow-md border border-gray-200">
         <div data-kalender data-selected="{{ $kalenderSelected }}"
             class="w-full select-none text-neutral-950">
 
