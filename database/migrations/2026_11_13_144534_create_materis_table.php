@@ -18,7 +18,7 @@ return new class extends Migration
             $table->foreignId('id_kelas')->constrained('kelas', 'id_kelas')->onDelete('cascade');
             $table->string('judul');
             $table->text('deskripsi')->nullable();
-            $table->string('file_path');
+            $table->string('file_path')->nullable();
             $table->timestamp('tanggal_upload')->useCurrent();
             $table->timestamps();
         });
