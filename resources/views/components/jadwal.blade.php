@@ -16,7 +16,7 @@
                     <h3 class="py-3">Ruang: {{ $j->ruang }}</h3>
             </div>
         @empty
-            <div class="rounded-2xl border border-gray-200">
+            <div class="rounded-2xl border border-gray-200 md:col-span-2 lg:col-span-4">
                 <h2 class="text-center text-gray-400 py-6">Kamu tidak ada jadwal hari ini!</h2>
             </div>
         @endforelse

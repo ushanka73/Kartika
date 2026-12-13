@@ -41,11 +41,11 @@
             </div>
         @endif
 
-        <div class="mt-6 space-y-6">
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
             @foreach ($hariList as $hari)
                 <section>
                     <h2 class="mb-3 ml-2 text-lg font-bold text-gray-800">{{ $hari }}</h2>
-                    <div class="overflow-x-auto rounded-2xl bg-white p-5 shadow-md">
+                    <div class="overflow-x-auto rounded-2xl bg-white p-5 border border-gray-200">
                         <table class="w-full text-left text-sm">
                             <thead>
                                 <tr class="border-b text-gray-500">
