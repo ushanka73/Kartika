@@ -24,7 +24,7 @@
                         @if (auth()->user()->role === 'siswa')
                             <td class="py-3 pr-4">{{ $j->guru->nama_lengkap }}</td>
                         @else
-                            <td class="py-3 pr-4">{{ $j->kelas->tingkat }} {{ $j->kelas->jurusan }}</td>
+                            <td class="py-3 pr-4">{{ $j->kelas->tingkat }} {{ $j->kelas->jurusan }} {{ $j->kelas->nama_kelas }}</td>
                         @endif
                             <td class="py-3">{{ $j->ruang }}</td>
                     </tr>

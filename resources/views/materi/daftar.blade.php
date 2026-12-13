@@ -15,7 +15,7 @@
                     <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-400">
                         <span>{{ $m->guru->nama_lengkap }}</span>
                         @if (auth()->user()->role !== 'siswa')
-                            <span>{{ $m->kelas->tingkat }} {{ $m->kelas->jurusan }}</span>
+                           <span>{{ $m->kelas->tingkat }} {{ $m->kelas->jurusan }} {{ $m->kelas->nama_kelas }}</span>
                         @endif
                         <span>{{ $m->tanggal_upload->format('d M Y') }}</span>
                     </div>
