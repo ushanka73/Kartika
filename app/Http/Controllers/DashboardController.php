@@ -7,12 +7,14 @@ use App\Models\Jadwal;
 use App\Models\Kelas;
 use App\Models\Keluhan;
 use App\Models\Siswa;
+use App\Models\Pengumuman;
 
 class DashboardController extends Controller
 {
     public function index()
     {
         $user = auth()->user();
+        $pengumuman = Pengumuman::latest()->take(5)->get();
 
         if ($user->role === 'admin') {
             $jumlahSiswa   = Siswa::count();
@@ -24,13 +26,14 @@ class DashboardController extends Controller
                 'jumlahSiswa',
                 'jumlahGuru',
                 'jumlahKelas',
-                'jumlahKeluhan'
+                'jumlahKeluhan',
+                'pengumuman'
             ));
         }
 
         $hariIni       = Jadwal::hariIni();
         $jadwalPerHari = Jadwal::milikUser($user);
 
-        return view('dashboard', compact('hariIni', 'jadwalPerHari'));
+        return view('dashboard', compact('hariIni', 'jadwalPerHari', 'pengumuman'));
     }
 }
