@@ -17,7 +17,7 @@ class JadwalController extends Controller
         $jadwalPerHari = Jadwal::milikUser(auth()->user());
 
 
-        $kelasList = Kelas::orderBy('tingkat')->orderBy('jurusan')->get();
+        $kelasList = Kelas::orderBy('tingkat')->orderBy('jurusan')->orderBy('nama_kelas')->get();
         $mapelList = MataPelajaran::orderBy('nama_mapel')->get();
         $guruList  = Guru::orderBy('nama_lengkap')->get();
 

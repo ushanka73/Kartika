@@ -3,7 +3,7 @@
         <div>
             <h2 class="text-[1.6rem] font-bold">Nilai Semester {{ $semester }}</h2>
             @isset($siswa)
-                <p class="text-sm text-gray-500">{{ $siswa->nama_lengkap }} · {{ $siswa->kelas->tingkat }} {{ $siswa->kelas->jurusan }}</p>
+                <p class="text-sm text-gray-500">{{ $siswa->nama_lengkap }} · {{ $siswa->kelas->tingkat }} {{ $siswa->kelas->jurusan }} {{ $siswa->kelas->nama_kelas }}</p>
             @endisset
         </div>
         <div class="flex gap-2">
