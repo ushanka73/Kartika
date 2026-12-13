@@ -12,6 +12,7 @@ class Guru extends Model
 
     protected $fillable = [
         'id_user',
+        'id_mapel',
         'nip',
         'nama_lengkap',
         'jenis_kelamin',
@@ -26,5 +27,9 @@ class Guru extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, 'id_user', 'id_user');
+    }
+    public function mataPelajaran(): BelongsTo
+    {
+        return $this->belongsTo(MataPelajaran::class, 'id_mapel', 'id_mapel');
     }
 }

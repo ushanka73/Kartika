@@ -70,6 +70,17 @@
                                     <td class="px-6 py-4 whitespace-nowrap text-right">
                                         <div class="inline-flex items-center gap-2">
                                             <button type="button"
+                                                onclick="openViewModal(this)"
+                                                data-judul="{{ $item->judul }}"
+                                                data-isi="{{ $item->isi }}"
+                                                data-kategori="{{ $item->kategori }}"
+                                                data-status="{{ $item->status }}"
+                                                data-oleh="{{ $item->siswa->nama_lengkap ?? '-' }}"
+                                                data-tanggal="{{ $item->created_at->format('H:i, d M Y') }}"
+                                                class="px-2.5 py-1.5 text-xs font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 transition cursor-pointer">
+                                                View
+                                            </button>
+                                            <button type="button"
                                                 onclick="openEditModal(this)"
                                                 data-url="{{ route('keluhan.update', $item->id_keluhan) }}"
                                                 data-status="{{ $item->status }}"
@@ -123,16 +134,91 @@
                 </form>
             </div>
         </div>
+        <div id="viewModal" onclick="if(event.target === this) closeViewModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+            <div class="w-full max-w-lg rounded-xl bg-white p-6 shadow-2xl">
+                <div class="mb-4 flex items-center justify-between border-b border-gray-100 pb-3">
+                    <h2 class="text-xl font-bold text-gray-800">Detail Keluhan</h2>
+                    <button type="button" onclick="closeViewModal()" class="text-2xl leading-none text-gray-400 hover:text-gray-600 cursor-pointer">×</button>
+                </div>
+                <div class="space-y-4 text-sm">
+                    <div>
+                        <p class="text-xs font-semibold uppercase text-gray-400">Judul</p>
+                        <p id="view_judul" class="mt-1 text-base font-semibold text-gray-900"></p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4 rounded-lg bg-gray-50 p-3">
+                        <div>
+                            <p class="text-xs font-semibold uppercase text-gray-400">Oleh</p>
+                            <p id="view_oleh" class="mt-0.5 font-medium text-gray-800"></p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-semibold uppercase text-gray-400">Dibuat Pada</p>
+                            <p id="view_tanggal" class="mt-0.5 font-medium text-gray-800"></p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-semibold uppercase text-gray-400">Kategori</p>
+                            <p id="view_kategori" class="mt-0.5 font-medium text-gray-800"></p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-semibold uppercase text-gray-400">Status</p>
+                            <span id="view_status" class="mt-0.5 inline-block rounded-full bg-gray-200 px-2.5 py-0.5 text-xs font-semibold text-gray-700"></span>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold uppercase text-gray-400">Isi Keluhan</p>
+                        <div class="mt-1 max-h-60 overflow-y-auto rounded-lg border border-gray-200 bg-gray-50/50 p-3.5">
+                            <p id="view_isi" class="whitespace-pre-line text-gray-700 leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 flex justify-end">
+                    <button type="button" onclick="closeViewModal()"
+                        class="rounded-md bg-gray-800 px-4 py-2 text-sm font-semibold text-white hover:bg-gray-900 cursor-pointer">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
     </div>
     @include('components.footer')
 </main>
 <script>
     const editModal = document.getElementById('editModal');
     const editForm = document.getElementById('editForm');
+    const editStatus = document.getElementById('edit_status');
+
+    const viewModal = document.getElementById('viewModal');
+
+    function openViewModal(button) {
+        document.getElementById('view_judul').textContent = button.dataset.judul;
+        document.getElementById('view_isi').textContent = button.dataset.isi;
+        document.getElementById('view_kategori').textContent = button.dataset.kategori;
+        document.getElementById('view_oleh').textContent = button.dataset.oleh;
+        document.getElementById('view_tanggal').textContent = button.dataset.tanggal;
+
+        const statusEl = document.getElementById('view_status');
+        statusEl.textContent = button.dataset.status;
+
+        const statusClass = {
+            'Menunggu': 'bg-amber-100 text-amber-700',
+            'Diproses': 'bg-blue-100 text-blue-700',
+            'Selesai':  'bg-emerald-100 text-emerald-700',
+            'Ditolak':  'bg-rose-100 text-rose-700',
+        }[button.dataset.status] || 'bg-gray-200 text-gray-700';
+
+        statusEl.className = `mt-0.5 inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${statusClass}`;
+
+        viewModal.classList.remove('hidden');
+        viewModal.classList.add('flex');
+    }
+
+    function closeViewModal() {
+        viewModal.classList.add('hidden');
+        viewModal.classList.remove('flex');
+    }
 
     function openEditModal(button) {
         editForm.action = button.dataset.url;
-
+        editStatus.value = button.dataset.status;
         editModal.classList.remove('hidden');
         editModal.classList.add('flex');
     }
@@ -141,5 +227,12 @@
         editModal.classList.add('hidden');
         editModal.classList.remove('flex');
     }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeViewModal();
+            closeEditModal();
+        }
+    });
 </script>
 @endsection
