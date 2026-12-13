@@ -1,6 +1,3 @@
-@php
-        $linkDrive = \App\Models\Materi::LINK_DRIVE;
-@endphp
 <section>
     <h2 class="mb-4 px-1 text-[1.6rem] font-bold">Semua Materi</h2>
 
@@ -23,9 +20,9 @@
                         <span>{{ $m->tanggal_upload->format('d M Y') }}</span>
                     </div>
                     <div class="mt-3 flex flex-wrap gap-2">
-                        <a href="{{ $linkDrive }}" target="_blank" rel="noopener"
+                        <a href="{{ $m->file_path }}" target="_blank" rel="noopener"
                            class="rounded-full border border-rose-300 px-4 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-50">
-                            Buka folder materi
+                            Buka materi
                         </a>
 
                         @if (auth()->user()->role === 'guru' && $m->id_guru == auth()->user()->guru->id_guru)
@@ -35,6 +32,7 @@
                                         'id_kelas'  => $m->id_kelas,
                                         'judul'     => $m->judul,
                                         'deskripsi' => $m->deskripsi,
+                                        'file_path' => $m->file_path,
                                     ]) }})"
                                     class="rounded-full bg-rose-500 px-4 py-1.5 text-xs font-bold text-white hover:bg-rose-600">
                                 Edit

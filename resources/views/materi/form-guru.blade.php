@@ -54,8 +54,12 @@
             class="w-full rounded-xl border border-gray-300 px-4 py-2 text-sm">{{ old('deskripsi') }}</textarea>
             @error('deskripsi') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
 
-            <p class="mt-3 text-xs text-gray-500">File materi diunggah ke folder Google Drive sekolah.</p>
-
+            <label class="mt-4 mb-1 block text-sm font-bold">Link Google Drive</label>
+            <input type="url" name="file_path" id="materi-file_path" value="{{ old('file_path') }}" 
+                placeholder="mis. https://drive.google.com/..."
+                class="w-full rounded-xl border border-gray-300 px-4 py-2 text-sm">
+            @error('file_path') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+            
             <div class="mt-6 flex gap-2">
                 <button type="button" onclick="tutupModalMateri()" class="flex-1 rounded-full border border-gray-300 py-2.5 text-sm font-bold hover:bg-gray-50">Batal</button>
                 <button type="submit" class="flex-1 rounded-full bg-rose-600 py-2.5 text-sm font-bold text-white hover:bg-rose-700">Simpan</button>
@@ -78,7 +82,7 @@
 </div>
 
 <script>
-    const kolomMateri = ['id_mapel', 'id_kelas', 'judul', 'deskripsi'];
+    const kolomMateri = ['id_mapel', 'id_kelas', 'judul', 'deskripsi', 'file_path'];
 
     function tampilkanModalMateri(id) {
         document.getElementById(id).classList.remove('hidden');
