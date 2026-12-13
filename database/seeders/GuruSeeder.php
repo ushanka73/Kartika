@@ -10,6 +10,8 @@ class GuruSeeder extends Seeder
 {
     public function run(): void
     {
+        $mapel = DB::table('mata_pelajarans')->pluck('id_mapel', 'kode_mapel');
+
         $gurus = [
             ['Budi Santoso, S.Pd.',        'Laki-laki', 'Bandung',         '1985-01-01', 2010, 'S1 Pendidikan Matematika'],
             ['Siti Aminah, S.Pd.',         'Perempuan', 'Yogyakarta',      '1987-03-15', 2011, 'S1 Pendidikan Bahasa Indonesia'],
@@ -56,7 +58,7 @@ class GuruSeeder extends Seeder
                 'pendidikan_terakhir' => $pendidikan,
                 'created_at' => now(),
                 'updated_at' => now(),
-            ]);
+          ]);
         }
     }
 }

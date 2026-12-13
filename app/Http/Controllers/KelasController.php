@@ -7,12 +7,14 @@ use App\Models\Guru;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\DB;
+use App\Models\MataPelajaran;
 
 class KelasController extends Controller
 {
     public function index(Request $request)
     {
         $kelas = Kelas::with('guru')
+            ->withCount(['siswas', 'jadwals'])
             ->when($request->search, function ($query, $search) {
                 $query->where(function ($q) use ($search) {
                     $q->where('tingkat', 'like', "%{$search}%")
@@ -102,5 +104,33 @@ class KelasController extends Controller
 
         return redirect()->route('kelas.index')
             ->with('success', 'Data kelas berhasil dihapus.');
+    }
+
+    public function show(Kelas $kela)
+    {
+        $kela->load('guru');
+
+        $hariList = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
+        $jadwalPerHari = $kela->jadwals()
+            ->with(['mataPelajaran', 'guru'])
+            ->orderBy('jam_mulai')
+            ->get()
+            ->groupBy('hari');
+
+        $mapelList = MataPelajaran::orderBy('nama_mapel')->get();
+
+        $guruList = Guru::with('mataPelajaran')
+            ->whereNotNull('id_mapel')
+            ->orderBy('nama_lengkap')
+            ->get();
+
+        return view('admin.kelas.show', compact(
+            'kela',
+            'hariList',
+            'jadwalPerHari',
+            'mapelList',
+            'guruList'
+        ));
     }
 }

@@ -1,39 +1,24 @@
 <section class="col-span-2 lg:col-span-4">
-    <h2 class="font-bold text-[1.6rem] m-4">Jadwal hari ini</h2>
-    <div class="overflow-x-auto rounded-3xl bg-white p-6 shadow-md ">
-        <table class="w-full text-left text-sm">
-            <thead>
-                <tr class="border-b text-gray-500">
-                    <th class="py-3 pr-4 font-bold">Jam</th>
-                    <th class="py-3 pr-4 font-bold">Mata pelajaran</th>
-                    @if (auth()->user()->role === 'siswa')
-                        <th class="py-3 pr-4 font-bold">Guru</th>
-                    @else
-                        <th class="py-3 pr-4 font-bold">Kelas</th>
-                    @endif
-                        <th class="py-3 font-bold">Ruang</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse ($jadwalPerHari->get($hariIni, collect()) as $j)
-                    <tr @class(['border-b' => ! $loop->last])>
-                        <td class="py-3 pr-4 whitespace-nowrap">
-                            {{ substr($j->jam_mulai, 0, 5) }} – {{ substr($j->jam_selesai, 0, 5) }}
-                        </td>
-                        <td class="py-3 pr-4">{{ $j->mataPelajaran->nama_mapel }}</td>
-                        @if (auth()->user()->role === 'siswa')
-                            <td class="py-3 pr-4">{{ $j->guru->nama_lengkap }}</td>
-                        @else
-                            <td class="py-3 pr-4">{{ $j->kelas->tingkat }} {{ $j->kelas->jurusan }}</td>
-                        @endif
-                            <td class="py-3">{{ $j->ruang }}</td>
-                    </tr>
-                    @empty
-                        <tr>
-                            <td colspan="4" class="py-6 text-center text-gray-400">Tidak ada jadwal hari ini</td>
-                        </tr>
-                @endforelse
-            </tbody>
-        </table>
+    <div class="flex items-center justify-between">
+        <h2 class="font-bold text-[1.6rem] m-4">Jadwal kamu hari ini</h2>
+        <h2 class="text-right text-sm text-neutral-500">{{ $hariIni }}</h2>
+    </div>
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+        @forelse ($jadwalPerHari->get($hariIni, collect()) as $j)
+            <div class="flex flex-col rounded-2xl border border-gray-200 p-6">
+                <h2>{{ substr($j->jam_mulai, 0, 5) }} – {{ substr($j->jam_selesai, 0, 5) }}</h2>
+                <hr class="my-4 border-gray-300">
+                <h3 class="py-3 pr-4">Mata Pelajaran: {{ $j->mataPelajaran->nama_mapel }}</h3>
+                @if (auth()->user()->role === 'siswa')
+                    <h3 class="py-3 pr-4">Guru: {{ $j->guru->nama_lengkap }}</h3>
+                @endif
+                    <h3 class="py-3 pr-4">Kelas: {{ $j->kelas->tingkat }} {{ $j->kelas->jurusan }}</h3>
+                    <h3 class="py-3">Ruang: {{ $j->ruang }}</h3>
+            </div>
+        @empty
+            <div class="rounded-2xl border border-gray-200 md:col-span-2 lg:col-span-4">
+                <h2 class="text-center text-gray-400 py-6">Kamu tidak ada jadwal hari ini!</h2>
+            </div>
+        @endforelse
     </div>
 </section>
