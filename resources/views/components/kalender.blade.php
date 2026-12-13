@@ -9,7 +9,7 @@
         <h2 class="font-bold text-[1.6rem] m-4">Kalender</h2>
         <h2 data-kalender-label class="text-right text-sm text-neutral-500"></h2>
     </div>
-    <div class="flex-1 rounded-2xl bg-white p-6 shadow-md border border-gray-200">
+    <div class="flex-1 rounded-2xl bg-white p-6 border border-gray-200">
         <div data-kalender data-selected="{{ $kalenderSelected }}"
             class="w-full select-none text-neutral-950">
 
