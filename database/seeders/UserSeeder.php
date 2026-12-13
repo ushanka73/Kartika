@@ -13,18 +13,16 @@ class UserSeeder extends Seeder
         $password = Hash::make('password');
         $now = now();
 
-        $users = [
-            ['username' => 'admin', 'role' => 'admin'],
-            ['username' => 'guru1', 'role' => 'guru'],
-            ['username' => 'guru2', 'role' => 'guru'],
-            ['username' => 'guru3', 'role' => 'guru'],
-            ['username' => 'siswa1', 'role' => 'siswa'],
-            ['username' => 'siswa2', 'role' => 'siswa'],
-            ['username' => 'siswa3', 'role' => 'siswa'],
-            ['username' => 'siswa4', 'role' => 'siswa'],
-            ['username' => 'siswa5', 'role' => 'siswa'],
-            ['username' => 'siswa6', 'role' => 'siswa'],
-        ];
+        $users = [['username' => 'admin', 'role' => 'admin']];
+
+
+        foreach (range(1, 27) as $n) {
+            $users[] = ['username' => 'guru' . $n, 'role' => 'guru'];
+        }
+
+        foreach (range(1, 810) as $n) {
+            $users[] = ['username' => 'siswa' . $n, 'role' => 'siswa'];
+        }
 
         foreach ($users as $user) {
             DB::table('users')->insert([
