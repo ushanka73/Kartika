@@ -35,11 +35,28 @@ class NilaiController extends Controller
 
         $nilaiList = $query->orderBy('id_kelas')->get();
 
-        $kelasList = DB::table('kelas')->orderBy('id_kelas')->get();
-        $mapelList = DB::table('mata_pelajarans')->orderBy('nama_mapel')->get();
+        $jadwalGuru = Jadwal::where ('id_guru', $idGuru)->get();
+        $idkelasGuru = $jadwalGuru->pluck('id_kelas')->unique();
+        $idmapelGuru = $jadwalGuru->pluck('id_mapel')->unique();
+
+        $kelasList = DB::table('kelas')
+            ->whereIn('id_kelas', $idkelasGuru)
+            ->orderBy('tingkat')
+            ->orderBy('jurusan')
+            ->orderBy('nama_kelas')
+            ->get();
+
+        $mapelList = DB::table('mata_pelajarans')-> whereIn('id_mapel', $idmapelGuru)
+            ->orderBy('nama_mapel')
+            ->get();
+
+
+        
+        
         $siswaList = DB::table('siswas')
             ->join('kelas', 'kelas.id_kelas', '=', 'siswas.id_kelas')
-            ->select('siswas.id_siswa', 'siswas.nama_lengkap', 'kelas.tingkat', 'kelas.jurusan')
+            ->select('siswas.id_siswa', 'siswas.nama_lengkap', 'kelas.tingkat', 'kelas.jurusan', 'kelas.nama_kelas')
+            ->whereIn('siswas.id_kelas', $idkelasGuru)
             ->orderBy('siswas.nama_lengkap')
             ->get();
 
