@@ -43,7 +43,7 @@
                                     </td>
                                     <td class="py-3 pr-4">{{ $j->mataPelajaran->nama_mapel }}</td>
                                     @if (auth()->user()->role === 'guru' || auth()->user()->role === 'admin')
-                                        <td class="py-3 pr-4">{{ $j->kelas->tingkat }} {{ $j->kelas->jurusan }}</td>
+                                        <td class="py-3 pr-4">{{ $j->kelas->tingkat }} {{ $j->kelas->jurusan }} {{ $j->kelas->nama_kelas }}</td>
                                     @endif
                                     @if (auth()->user()->role === 'siswa' || auth()->user()->role === 'admin')
                                         <td class="py-3 pr-4">{{ $j->guru->nama_lengkap }}</td>

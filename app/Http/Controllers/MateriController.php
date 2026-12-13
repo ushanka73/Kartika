@@ -110,14 +110,13 @@ class MateriController extends Controller
             'id_kelas'  => 'required|exists:kelas,id_kelas',
             'judul'     => 'required|max:255',
             'deskripsi' => 'nullable|max:1000',
-            'file_path' => 'required|url|max:255',
+            'file_path' => 'nullable|url|max:255',
         ], [
             'id_mapel.required' => 'Pilih mata pelajaran dulu.',
             'id_kelas.required' => 'Pilih kelas dulu.',
             'judul.required'    => 'Judul materi wajib diisi.',
             'judul.max'         => 'Judul maksimal 255 karakter.',
             'deskripsi.max'     => 'Deskripsi maksimal 1000 karakter.',
-            'file_path.required'    => 'Link Google Drive wajib diisi.',
             'file_path.url'         => 'Format link tidak valid.',
             'file_path.max'         => 'Link maksimal 255 karakter.',
         ]);

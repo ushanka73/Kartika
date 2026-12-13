@@ -21,7 +21,7 @@ class MateriSeeder extends Seeder
                 'id_kelas' => $j->id_kelas,
                 'judul' => 'Pengantar ' . $j->nama_mapel,
                 'deskripsi' => 'Materi pertemuan pertama ' . $j->nama_mapel . ' semester ganjil.',
-                'file_path' => 'materi/' . strtolower($j->kode_mapel) . '-kelas' . $j->id_kelas . '-pertemuan1.pdf',
+                'file_path' => null,
                 'tanggal_upload' => now(),
                 'created_at' => now(),
                 'updated_at' => now(),

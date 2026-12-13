@@ -12,7 +12,7 @@
                 @if (auth()->user()->role === 'siswa')
                     <h3 class="py-3 pr-4">Guru: {{ $j->guru->nama_lengkap }}</h3>
                 @endif
-                    <h3 class="py-3 pr-4">Kelas: {{ $j->kelas->tingkat }} {{ $j->kelas->jurusan }}</h3>
+                    <h3 class="py-3 pr-4">Kelas: {{ $j->kelas->tingkat }} {{ $j->kelas->jurusan }} {{$j->kelas->nama_kelas}}</h3>
                     <h3 class="py-3">Ruang: {{ $j->ruang }}</h3>
             </div>
         @empty

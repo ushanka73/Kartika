@@ -23,7 +23,7 @@
             <option value="">Semua kelas</option>
             @foreach ($kelasList as $k)
                 <option value="{{ $k->id_kelas }}" @selected(request('kelas') == $k->id_kelas)>
-                    {{ $k->tingkat }} {{ $k->jurusan }}
+                    {{ $k->tingkat }} {{ $k->jurusan }} {{ $k->nama_kelas }}
                 </option>
             @endforeach
         </select>
@@ -61,7 +61,7 @@
                     <tr @class(['border-b' => ! $loop->last])>
                         <td class="py-3 pr-4 text-gray-400">{{ $loop->iteration }}</td>
                         <td class="py-3 pr-4 font-bold">{{ $n->siswa->nama_lengkap }}</td>
-                        <td class="py-3 pr-4">{{ $n->kelas->tingkat }} {{ $n->kelas->jurusan }}</td>
+                        <td class="py-3 pr-4">{{ $n->kelas->tingkat }} {{ $n->kelas->jurusan }} {{ $n->kelas->nama_kelas }}</td>
                         <td class="py-3 pr-4">{{ $n->mataPelajaran->nama_mapel }}</td>
                         <td @class(['py-3 pr-4 text-center font-bold', 'text-red-600' => $n->nilai_akhir < $n->mataPelajaran->kkm])>
                             {{ $n->nilai_akhir }}
@@ -109,7 +109,7 @@
                 <option value="">-- Pilih siswa --</option>
                 @foreach ($siswaList as $s)
                     <option value="{{ $s->id_siswa }}" @selected(old('id_siswa') == $s->id_siswa)>
-                        {{ $s->nama_lengkap }} ({{ $s->tingkat }} {{ $s->jurusan }})
+                        {{ $s->nama_lengkap }} ({{ $s->tingkat }} {{ $s->jurusan }} {{ $s->nama_kelas }})
                     </option>
                 @endforeach
             </select>

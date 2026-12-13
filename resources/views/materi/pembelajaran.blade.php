@@ -4,7 +4,7 @@
             <h2 class="text-[1.6rem] font-bold">Materi Pembelajaran</h2>
             <p class="text-sm text-gray-500">
                 @if (auth()->user()->role === 'siswa')
-                    Kelas {{ auth()->user()->siswa->kelas->tingkat }} {{ auth()->user()->siswa->kelas->jurusan }}
+                    Kelas {{ auth()->user()->siswa->kelas->tingkat }} {{ auth()->user()->siswa->kelas->jurusan }} {{ auth()->user()->siswa->kelas->nama_kelas }}
                 @elseif (auth()->user()->role === 'guru')
                     Materi yang Anda unggah
                 @else
